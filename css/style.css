@@ -1,0 +1,606 @@
+/*
+==================responsive foundation===================
+Fluid sizing shared by every page. Nothing here depends on a
+specific device: layout is driven by the available width.
+*/
+:root {
+  --gutter: clamp(14px, 4vw, 40px);   /* side spacing, grows with the screen */
+  --edge: max(var(--gutter), calc((100% - var(--page-max)) / 2)); /* header/nav line up with page content */
+  --page-max: 75rem;                  /* content width cap (rem so it scales on widescreen) */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+  overflow-wrap: break-word;
+}
+
+img, svg, video { max-width: 100%; height: auto; }
+
+button, input, select, textarea { max-width: 100%; }
+
+/* widescreen: scale everything (all sizes are rem based) and widen the page */
+@media (min-width: 1440px) { :root { --page-max: 82rem; } }
+@media (min-width: 1920px) { html { font-size: 112.5%; } }   /* 18px */
+@media (min-width: 2560px) { html { font-size: 125%; } }     /* 20px */
+@media (min-width: 3200px) { html { font-size: 150%; } }     /* 24px */
+
+/*
+----------bodies/html web page------------
+*/
+.zerobod {
+    background-color: #F4F9FF;
+}
+
+.firstbod {
+    background-color: #FFFFFF;
+}
+
+.secondbod {
+    background-color: #EAF6F4;
+}
+
+.thirdbod {
+    background-color: #FFFFFF;
+}
+
+.fourthbod {
+    background-color: #F7F9FC;
+}
+
+.fifthbod {
+    background-color: #F0F7FF;
+}
+
+/*
+---------header---------
+*/
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 0 var(--edge);
+  background: #ffffff;
+}
+
+.logo {
+  margin: 0; 
+  background: white;
+  text-align: left;
+  padding: 5px 0; 
+  font-size: clamp(1rem, 0.85rem + 1.4vw, 1.5rem);
+  font-weight: 700;
+  color: #0b63f6;
+}
+
+.theme-btn {
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: #e8eef6;
+  color: #1f2933;
+  border: 1px solid #d3dce8;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-left: auto;
+}
+
+.theme-btn:hover {
+  background: #211e21;
+  color: white;
+}
+/*
+--------------header end---------------
+*/
+
+/*
+------------navigators/body-----------
+*/
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px var(--edge) 0;
+    text-align: center;
+}
+
+.nav a {
+    display: flex;
+    flex: 1 1 auto;
+    text-decoration: none;
+}
+
+.nav li {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    list-style: none;
+    margin: 0;
+    color: rgb(206, 206, 206);
+    background-color: #0b63f6;
+    font-size: clamp(0.72rem, 0.62rem + 0.35vw, 0.9rem);
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    text-align: center;
+    padding: 0.9rem clamp(10px, 1.6vw, 28px);
+    min-height: 44px;            /* comfortable touch target */
+    line-height: 1.25;
+}
+
+.nav li:hover {
+    background: #6981b9;
+}
+/*
+-----------------end navigators/body-------------------
+*/
+
+/*
+----------Dark Mode or Light Mode------------
+*/
+
+/* "Batasan Hills Clinic" Logo Box */
+body.dark-mode .topbar .logo {
+  background-color: #1e293b;
+  color: #60a5fa;
+  border: 1px solid #334155;
+}
+
+/* Navigation Buttons (HOME PAGE, DOCTORS AND SERVICES, etc.) */
+body.dark-mode .nav a,
+body.dark-mode .nav li {
+  background-color: #172554;
+  color: #e2e8f0;
+  border: 1px solid #1e40af;
+}
+
+body.dark-mode .nav a:hover,
+body.dark-mode .nav li:hover {
+  background-color: #1e3a8a;
+  color: #ffffff;
+}
+
+body.dark-mode .nav a.active,
+body.dark-mode .nav a.active li {
+  background-color: #1d4ed8;
+  color: #ffffff;
+}
+
+body.dark-mode {
+  --bg: #0b1120;
+  --surface: #1e293b;
+  --soft: #162033;
+  --chip: #1e3a8a;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #334155;
+  background-color: #0b1120;
+  color: #f1f5f9;
+}
+
+/* Shared Topbar, Nav & Footer (All 5 Pages) */
+body.dark-mode .topbar {
+  background-color: #111827;
+  border-bottom: 1px solid #334155;
+  color: #f1f5f9;
+}
+
+body.dark-mode .theme-btn {
+  background-color: #1e293b;
+  color: #f8fafc;
+  border: 1px solid #475569;
+}
+
+body.dark-mode .theme-btn:hover {
+  background-color: #334155;
+}
+
+body.dark-mode .nav {
+  background-color: #1e293b;
+  border-bottom: 1px solid #334155;
+}
+
+body.dark-mode .nav a,
+body.dark-mode .nav li {
+  color: #e2e8f0;
+}
+
+body.dark-mode .nav a:hover,
+body.dark-mode .nav li:hover {
+  background-color: #334155;
+}
+
+body.dark-mode .footer {
+  background-color: #111827;
+  border-top: 1px solid #334155;
+  color: #94a3b8;
+}
+
+/* Headings & Subtitles (All 5 Pages) */
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4 {
+  color: #f8fafc;
+}
+
+body.dark-mode .sub,
+body.dark-mode .subtitle {
+  color: #94a3b8;
+}
+
+/* 1st Page: Home (.zerobod) */
+body.dark-mode.zerobod .box1,
+body.dark-mode.zerobod .card {
+  background-color: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode.zerobod .box1 p,
+body.dark-mode.zerobod .service {
+  color: #cbd5e1;
+}
+
+body.dark-mode.zerobod .info {
+  color: #e2e8f0;
+}
+
+body.dark-mode.zerobod .badge,
+body.dark-mode.zerobod .tag {
+  background-color: #1e3a8a;
+  color: #93c5fd;
+  border-color: #2563eb;
+}
+
+body.dark-mode.zerobod .first-image {
+  background-color: #132a2e;
+  border-color: #1f4e54;
+  color: #5eead4;
+}
+
+body.dark-mode.zerobod .card-img1,
+body.dark-mode.zerobod .card-img2,
+body.dark-mode.zerobod .card-img3 {
+  background-color: #172554;
+  border-color: #1e40af;
+  color: #93c5fd;
+}
+
+body.dark-mode.zerobod .btn-secondary {
+  background-color: #334155;
+  border-color: #475569;
+  color: #f1f5f9;
+}
+
+body.dark-mode.zerobod .view-all {
+  color: #60a5fa;
+}
+
+/* 2nd Page: Doctors & Services (.firstbod) */
+body.dark-mode.firstbod .filters,
+body.dark-mode.firstbod .card,
+body.dark-mode.firstbod .empty-filter {
+  background-color: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode.firstbod .field label {
+  color: #e2e8f0;
+}
+
+body.dark-mode.firstbod .field input,
+body.dark-mode.firstbod .field select {
+  background-color: #0f172a;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+body.dark-mode.firstbod .service,
+body.dark-mode.firstbod .empty-filter span {
+  color: #94a3b8;
+}
+
+body.dark-mode.firstbod .details,
+body.dark-mode.firstbod .empty-filter strong {
+  color: #e2e8f0;
+}
+
+body.dark-mode.firstbod .tag {
+  background-color: #1e3a8a;
+  color: #93c5fd;
+}
+
+body.dark-mode.firstbod .room {
+  color: #2dd4bf;
+}
+
+body.dark-mode.firstbod .card-img1,
+body.dark-mode.firstbod .card-img2,
+body.dark-mode.firstbod .card-img3,
+body.dark-mode.firstbod .card-img4,
+body.dark-mode.firstbod .card-img5,
+body.dark-mode.firstbod .card-img6 {
+  background-color: #172554;
+  border-color: #1e40af;
+  color: #93c5fd;
+}
+
+body.dark-mode.firstbod .btn-secondary {
+  background-color: #334155;
+  border-color: #475569;
+  color: #f1f5f9;
+}
+
+/* 3rd Page: Book Appointment & Slip (.secondbod) */
+body.dark-mode.secondbod .panel,
+body.dark-mode.secondbod .empty,
+body.dark-mode.secondbod .appt,
+body.dark-mode.secondbod .side-slip-wrap .card {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+body.dark-mode.secondbod input,
+body.dark-mode.secondbod select,
+body.dark-mode.secondbod textarea {
+  background-color: #0f172a;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+body.dark-mode.secondbod .ghost-btn,
+body.dark-mode.secondbod .view-btn {
+  background-color: #334155;
+  border-color: #475569;
+  color: #f1f5f9;
+}
+
+body.dark-mode.secondbod .count,
+body.dark-mode.secondbod .appt .chip,
+body.dark-mode.secondbod .reference {
+  background-color: #1e3a8a;
+  color: #93c5fd;
+}
+
+body.dark-mode.secondbod .appt .datetime,
+body.dark-mode.secondbod .slip-clinic,
+body.dark-mode.secondbod .details dd {
+  color: #f8fafc;
+}
+
+body.dark-mode.secondbod .appt p,
+body.dark-mode.secondbod .empty span,
+body.dark-mode.secondbod .slip-address,
+body.dark-mode.secondbod .ref-label,
+body.dark-mode.secondbod .details dt,
+body.dark-mode.secondbod .side-slip-wrap .card p {
+  color: #94a3b8;
+}
+
+body.dark-mode.secondbod .confirm-banner {
+  background-color: #064e3b;
+  border-color: #059669;
+  color: #a7f3d0;
+}
+
+/* 4th Page: About Team (.fourthbod) */
+body.dark-mode.fourthbod .member {
+  background-color: #1e293b;
+  border-color: #334155;
+}
+
+body.dark-mode.fourthbod .member p {
+  color: #cbd5e1;
+}
+
+body.dark-mode.fourthbod .role {
+  background-color: #132a2e;
+  color: #5eead4;
+}
+
+body.dark-mode.fourthbod .avatar {
+  background-color: #1e3a8a;
+  color: #93c5fd;
+}
+
+/* 5th Page: Contact Us (.fifthbod) */
+body.dark-mode.fifthbod .panel {
+  background-color: #1e293b;
+  border-color: #334155;
+}
+
+body.dark-mode.fifthbod input,
+body.dark-mode.fifthbod textarea {
+  background-color: #0f172a;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+body.dark-mode.fifthbod .info p {
+  color: #cbd5e1;
+}
+
+/*
+---------------end Dark Mode or Light Mode------------------------
+*/
+
+/*
+-----------------Highlighted Navigators--------------------
+*/
+
+/* =========================================================
+   NOTICEABLE CLICKED / ACTIVE NAV HIGHLIGHT (ALL 5 PAGES)
+   Paste at the bottom of style.css.css
+   ========================================================= */
+
+/* Light Mode: Clicked / Active Nav Item */
+.nav a.active,
+.nav a.active li,
+.nav a:active,
+.nav a:active li,
+.nav li.active {
+  background-color: #3c82fb !important;
+  color: #0f172a !important;
+  border-color: #2863c8 !important;
+  box-shadow: 0 0 0 3px rgba(0, 48, 115, 0.45), 0 4px 12px rgba(9, 27, 67, 0.2) !important;
+  font-weight: 800 !important;
+  transform: translateY(-1px);
+}
+
+/* Dark Mode: Clicked / Active Nav Item */
+body.dark-mode .nav a.active,
+body.dark-mode .nav a.active li,
+body.dark-mode .nav a:active,
+body.dark-mode .nav a:active li,
+body.dark-mode .nav li.active {
+  background-color: #06b6d4 !important;
+  color: #04131a !important;
+  border-color: #22d3ee !important;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.45), 0 4px 14px rgba(0, 0, 0, 0.5) !important;
+  font-weight: 800 !important;
+  transform: translateY(-1px);
+}
+
+/*
+----------------end Highlighted Navigator---------------------
+*/
+
+/*
+====================media======================
+Mobile-first fluid layout. Containers use width/max-width so
+they never exceed the screen; grids change column count by the
+width that is actually available.
+*/
+
+/* ---------- shared containers (all pages) ---------- */
+.zerobod .box1,
+.zerobod .specialists {
+  width: min(100% - 2 * var(--gutter), var(--page-max));
+  max-width: none;
+  margin-inline: auto;
+}
+
+.firstbod .page,
+.secondbod main,
+.fourthbod main,
+.fifthbod main {
+  width: min(100% - 2 * var(--gutter), var(--page-max));
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+/* grid children may shrink instead of forcing sideways scroll */
+.box1 > *, .cards > *, .team-grid > *, .book-layout > *,
+.contact-layout > *, .filters > *, .row > * { min-width: 0; }
+
+/* ---------- Phones (default, up to 639px) ---------- */
+.zerobod .box1          { grid-template-columns: 1fr; }
+.zerobod .cards,
+.firstbod .cards,
+.fourthbod .team-grid   { grid-template-columns: 1fr; gap: 16px; }
+.firstbod .filters      { grid-template-columns: 1fr; gap: 16px; }
+.secondbod .book-layout,
+.fifthbod .contact-layout { grid-template-columns: 1fr; gap: 20px; }
+.secondbod .row,
+.fifthbod .row          { grid-template-columns: 1fr; gap: 0; }
+
+.nav a                  { flex: 1 1 calc(50% - 8px); }   /* nav becomes a tidy 2-column grid */
+.nav a:last-child:nth-child(odd) { flex-basis: 100%; }
+
+.zerobod .buttons .btn  { flex: 1 1 100%; text-align: center; }
+.firstbod .card-actions { flex-direction: column; }
+.secondbod .appt-actions,
+.secondbod .btn-row     { flex-wrap: wrap; }
+.secondbod .submit-btn,
+.secondbod .ghost-btn,
+.fifthbod .submit-btn   { width: 100%; text-align: center; }
+.secondbod .slip-top    { flex-direction: column; }
+.secondbod .ref-box     { text-align: left; }
+.secondbod .details div { flex-direction: column; gap: 4px; }
+.secondbod .details dd  { text-align: left; }
+
+/* ---------- Large phones / small tablets (640px+) ---------- */
+@media (min-width: 640px) {
+  .nav a                 { flex: 1 1 0; }
+  .nav a:last-child:nth-child(odd) { flex-basis: auto; }
+
+  .zerobod .cards,
+  .firstbod .cards       { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .fourthbod .team-grid  { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+
+  .zerobod .buttons .btn { flex: 0 1 auto; }
+  .firstbod .card-actions { flex-direction: row; }
+  .secondbod .row,
+  .fifthbod .row         { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .secondbod .submit-btn,
+  .secondbod .ghost-btn,
+  .fifthbod .submit-btn  { width: auto; }
+  .secondbod .slip-top   { flex-direction: row; }
+  .secondbod .ref-box    { text-align: right; }
+  .secondbod .details div { flex-direction: row; gap: 16px; }
+  .secondbod .details dd { text-align: right; }
+}
+
+/* ---------- Tablets (768px+) ---------- */
+@media (min-width: 768px) {
+  .zerobod .box1         { grid-template-columns: 1.1fr 1fr; gap: 28px; }
+  .firstbod .filters     { grid-template-columns: 2fr 1fr; gap: 24px; }
+  .fifthbod .contact-layout { grid-template-columns: 1.4fr 1fr; gap: 24px; }
+}
+
+/* ---------- Laptops (1024px+) ---------- */
+@media (min-width: 1024px) {
+  .zerobod .cards,
+  .firstbod .cards       { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .secondbod .book-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+  .fifthbod .contact-layout { gap: 30px; }
+}
+
+/* ---------- Widescreen (1440px+) ---------- */
+@media (min-width: 1440px) {
+  .zerobod .cards,
+  .firstbod .cards       { gap: 28px; }
+  .secondbod .book-layout { gap: 36px; }
+}
+
+/* very short landscape phones: keep the header compact */
+@media (max-height: 480px) and (orientation: landscape) {
+  .nav li { padding-block: 0.6rem; min-height: 38px; }
+}
+
+/*
+================end media===============
+*/
+
+
+
+/*
+----------------footer-----------------
+*/
+.footer {
+  margin-top: clamp(24px, 5vw, 56px);
+  padding: 16px var(--gutter);
+  text-align: center;
+  font-size: clamp(0.8rem, 0.75rem + 0.3vw, 0.95rem);
+  color: #475569;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+}
+/*
+----------------end footer-----------------
+*/
